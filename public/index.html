@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Portfolio | B.Tech Student &amp; Aspiring AI Engineer</title>
+  <meta name="description" content="Personal portfolio of a first-semester B.Tech student and aspiring AI Engineer, learning Python, web development and Generative AI." />
+
+  <!-- Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- =========================================================
+       INTRO ANIMATION (shown every time the site is opened)
+       ========================================================= -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <svg class="intro__ring" viewBox="0 0 120 120" width="120" height="120">
+        <circle cx="60" cy="60" r="54" />
+      </svg>
+      <span class="intro__initials" data-initials>YN</span>
+    </div>
+    <p class="intro__name" data-name>Your Name</p>
+    <p class="intro__role">B.Tech Student &middot; Aspiring AI Engineer</p>
+    <div class="intro__bar"><span></span></div>
+  </div>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- =========================================================
+       NAVIGATION
+       ========================================================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Back to top">
+        <span class="nav__logo-mark" data-initials>YN</span>
+        <span class="nav__logo-text" data-name>Your Name</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav aria-label="Primary">
+        <ul class="nav__menu" id="navMenu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#hackathons">Hackathons</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#contact" class="nav__cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__badge"><span class="dot"></span> B.Tech 1st Semester &middot; Open to learning opportunities</p>
+          <h1 class="hero__title">Hi, I&apos;m <span class="highlight" data-name>Your Name</span></h1>
+          <p class="hero__subtitle">B.Tech Student | Aspiring AI Engineer</p>
+          <p class="hero__text">
+            Exploring Python, Web Development, and Generative AI while building practical
+            projects and participating in hackathons and idea-thons.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">View Projects</a>
+            <a href="#contact" class="btn btn--outline">Connect With Me</a>
+          </div>
+
+          <ul class="socials" aria-label="Social links">
+            <li>
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a data-link="email" href="#" aria-label="Send an email">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Profile photo: set CONFIG.photo in js/script.js -->
+        <div class="hero__photo-wrap">
+          <div class="hero__photo">
+            <img id="profilePhoto" src="" alt="" hidden />
+            <span class="hero__photo-fallback" id="photoFallback" data-initials>YN</span>
+          </div>
+          <div class="hero__chip hero__chip--top">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+            Learning Python
+          </div>
+          <div class="hero__chip hero__chip--bottom">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            Exploring GenAI
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT
+         ========================================================= -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">About Me</p>
+          <h2 class="section__title">Beginning my journey in technology &amp; AI</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p>
+              I&apos;m <strong data-name>Your Name</strong>, a first-semester B.Tech student who has just started
+              my journey into the world of technology. I&apos;m currently learning <strong>Python</strong> and
+              <strong>web development</strong>, and exploring <strong>Generative AI</strong> as a beginner.
+            </p>
+            <p>
+              I enjoy turning what I learn into small, practical projects &mdash; it&apos;s the best way I&apos;ve
+              found to understand how things really work. I also take part in hackathons and idea-thons to
+              solve real problems, work with others, and keep improving.
+            </p>
+            <p>
+              My long-term goal is to become an <strong>AI Engineer</strong> who builds useful, responsible
+              technology. For now, I&apos;m focused on strong fundamentals and steady progress.
+            </p>
+          </div>
+
+          <ul class="about__facts reveal">
+            <li>
+              <span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+              <div><p class="about__label">Education</p><p class="about__value">B.Tech &mdash; 1st Semester</p></div>
+            </li>
+            <li>
+              <span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+              <div><p class="about__label">Goal</p><p class="about__value">Aspiring AI Engineer</p></div>
+            </li>
+            <li>
+              <span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+              <div><p class="about__label">Currently</p><p class="about__value">Learning &amp; building projects</p></div>
+            </li>
+            <li>
+              <span class="about__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <div><p class="about__label">Activities</p><p class="about__value">Hackathons &amp; idea-thons</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS (no percentage bars — honest skill levels only)
+         ========================================================= -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Skills</p>
+          <h2 class="section__title">What I&apos;m working with</h2>
+          <p class="section__desc">An honest snapshot of my current skills. Every one of these is still growing.</p>
+        </div>
+
+        <div class="skills">
+          <article class="skill-card reveal">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+            <h3>Programming</h3>
+            <ul class="tags">
+              <li class="tag">Python <span class="tag__level">Learning</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <h3>Web Development</h3>
+            <ul class="tags">
+              <li class="tag">HTML</li>
+              <li class="tag">CSS</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">Basic Web Development</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+            <h3>AI &amp; Emerging Tech</h3>
+            <ul class="tags">
+              <li class="tag">Generative AI <span class="tag__level">Beginner</span></li>
+              <li class="tag">Artificial Intelligence <span class="tag__level">Learning</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></div>
+            <h3>Activities</h3>
+            <ul class="tags">
+              <li class="tag">Hackathons</li>
+              <li class="tag">Idea-thons</li>
+              <li class="tag">Problem Solving</li>
+              <li class="tag">Project Development</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS
+         Replace the GitHub placeholder URLs with your real repository links.
+         ========================================================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Projects</p>
+          <h2 class="section__title">Things I&apos;ve built while learning</h2>
+          <p class="section__desc">Beginner projects that helped me practice core programming concepts.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num">01</span>
+              <span class="project-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><path d="M5 7h14l-1 13H6L5 7Z"/><path d="M9 7V4h6v3"/></svg></span>
+            </div>
+            <h3 class="project-card__title">Voter Eligibility Calculator</h3>
+            <p class="project-card__desc">
+              A simple application that determines whether a person is eligible to vote based on their age and
+              predefined eligibility conditions.
+            </p>
+            <ul class="tags tags--sm">
+              <li class="tag">Python</li>
+              <li class="tag">Basic programming logic</li>
+            </ul>
+            <div class="project-card__actions">
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">View Project</a>
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num">02</span>
+              <span class="project-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+            </div>
+            <h3 class="project-card__title">ATM Management System</h3>
+            <p class="project-card__desc">
+              A beginner-level ATM application demonstrating user interaction, balance management, withdrawals,
+              deposits, and basic transaction logic.
+            </p>
+            <ul class="tags tags--sm">
+              <li class="tag">Python</li>
+              <li class="tag">Conditional statements</li>
+              <li class="tag">Functions</li>
+              <li class="tag">Basic programming concepts</li>
+            </ul>
+            <div class="project-card__actions">
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">View Project</a>
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-card__top">
+              <span class="project-card__num">03</span>
+              <span class="project-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+            </div>
+            <h3 class="project-card__title">Student Grade Calculator</h3>
+            <p class="project-card__desc">
+              A simple application that calculates student grades based on marks and predefined grading
+              conditions.
+            </p>
+            <ul class="tags tags--sm">
+              <li class="tag">Python</li>
+              <li class="tag">Conditional statements</li>
+              <li class="tag">Basic programming logic</li>
+            </ul>
+            <div class="project-card__actions">
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">View Project</a>
+              <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HACKATHONS & IDEA-THONS
+         ========================================================= -->
+    <section class="section section--alt" id="hackathons">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Hackathons &amp; Idea-thons</p>
+          <h2 class="section__title">Learning by building with others</h2>
+        </div>
+
+        <div class="hack">
+          <div class="hack__intro reveal">
+            <p>
+              I actively participate in hackathons and idea-thons to explore real-world problems, develop ideas,
+              collaborate with others, and improve my problem-solving and technical skills.
+            </p>
+            <ul class="hack__list">
+              <li><span class="check" aria-hidden="true"></span>Understanding real-world problems</li>
+              <li><span class="check" aria-hidden="true"></span>Turning ideas into working prototypes</li>
+              <li><span class="check" aria-hidden="true"></span>Collaborating in teams under time limits</li>
+              <li><span class="check" aria-hidden="true"></span>Presenting and explaining ideas clearly</li>
+            </ul>
+          </div>
+
+          <!-- Add your future events / achievements here -->
+          <div class="hack__slots reveal">
+            <div class="slot">
+              <span class="slot__icon" aria-hidden="true">+</span>
+              <div>
+                <p class="slot__title">Future achievements</p>
+                <p class="slot__text">This space is reserved for events and milestones I&apos;ll add as my journey continues.</p>
+              </div>
+            </div>
+            <div class="slot">
+              <span class="slot__icon" aria-hidden="true">+</span>
+              <div>
+                <p class="slot__title">Upcoming events</p>
+                <p class="slot__text">More hackathons and idea-thons coming soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CURRENT LEARNING JOURNEY
+         ========================================================= -->
+    <section class="section" id="learning">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Learning Journey</p>
+          <h2 class="section__title">Where I am &amp; where I&apos;m heading</h2>
+          <p class="section__desc">These are my learning goals &mdash; a roadmap in progress, not completed achievements.</p>
+        </div>
+
+        <div class="roadmap">
+          <div class="roadmap__col reveal">
+            <h3 class="roadmap__heading"><span class="status status--now"></span>Currently Learning</h3>
+            <ol class="timeline">
+              <li><p class="timeline__title">Python</p><p class="timeline__text">Core syntax, logic and functions.</p></li>
+              <li><p class="timeline__title">Web Development</p><p class="timeline__text">HTML, CSS and JavaScript basics.</p></li>
+              <li><p class="timeline__title">Generative AI</p><p class="timeline__text">Exploring how GenAI tools work.</p></li>
+              <li><p class="timeline__title">AI Fundamentals</p><p class="timeline__text">Understanding key AI concepts.</p></li>
+              <li><p class="timeline__title">Building Projects</p><p class="timeline__text">Applying what I learn in practice.</p></li>
+            </ol>
+          </div>
+
+          <div class="roadmap__col reveal">
+            <h3 class="roadmap__heading"><span class="status status--next"></span>Next Goals</h3>
+            <ol class="timeline timeline--next">
+              <li><p class="timeline__title">Improve Python</p><p class="timeline__text">Go deeper into intermediate topics.</p></li>
+              <li><p class="timeline__title">Learn AI/ML fundamentals</p><p class="timeline__text">Math, data and core ML ideas.</p></li>
+              <li><p class="timeline__title">Build more advanced projects</p><p class="timeline__text">Larger, more useful applications.</p></li>
+              <li><p class="timeline__title">Learn APIs &amp; backend development</p><p class="timeline__text">How apps talk to servers and data.</p></li>
+              <li><p class="timeline__title">Participate in more hackathons</p><p class="timeline__text">Keep learning with real problems.</p></li>
+              <li><p class="timeline__title">Contribute to open source</p><p class="timeline__text">Start with small contributions.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT
+         ========================================================= -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <p class="section__eyebrow">Contact</p>
+          <h2 class="section__title">Let&apos;s Connect</h2>
+          <p class="contact__text">
+            I&apos;m always interested in learning, building, and connecting with people who share an interest in
+            technology and AI.
+          </p>
+
+          <div class="contact__cards">
+            <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <span class="contact-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+              <span class="contact-card__label">LinkedIn</span>
+              <span class="contact-card__value" data-display="linkedin">Add your LinkedIn URL</span>
+            </a>
+            <a data-link="github" href="#" target="_blank" rel="noopener noreferrer" class="contact-card">
+              <span class="contact-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+              <span class="contact-card__label">GitHub</span>
+              <span class="contact-card__value" data-display="github">Add your GitHub URL</span>
+            </a>
+            <a data-link="email" href="#" class="contact-card">
+              <span class="contact-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <span class="contact-card__label">Email</span>
+              <span class="contact-card__value" data-display="email">your.email@example.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__name"><span data-name>Your Name</span> &mdash; B.Tech Student | Aspiring AI Engineer</p>
+      <ul class="footer__links">
+        <li><a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="footer__copy">&copy; <span id="year">2026</span> <span data-name>Your Name</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
