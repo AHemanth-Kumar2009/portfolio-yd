@@ -174,13 +174,97 @@ function setupReveal() {
     },
     { threshold: 0.12 }
   );
-  items.forEach((el) => observer.observe(el));
+  items.forEach((el) => {
+    // Cards in the same row appear one after another
+    const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+    el.style.transitionDelay = `${siblings.indexOf(el) * 90}ms`;
+    observer.observe(el);
+  });
+}
+
+/* ============================================================
+   5. EXTRA ANIMATIONS
+   ============================================================ */
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Split the intro name into letters so they can appear one by one
+function splitIntroName() {
+  const el = document.getElementById("introName");
+  if (!el || prefersReducedMotion()) return;
+  const text = el.textContent.trim();
+  el.textContent = "";
+  [...text].forEach((ch, i) => {
+    const span = document.createElement("span");
+    span.className = "char";
+    span.style.setProperty("--i", i);
+    span.textContent = ch === " " ? "\u00a0" : ch;
+    el.appendChild(span);
+  });
+  el.classList.add("is-split");
+}
+
+// Typing effect that cycles through honest roles in the hero
+function setupTyping() {
+  const el = document.getElementById("typedRole");
+  if (!el || prefersReducedMotion()) return;
+  const roles = ["Aspiring AI Engineer", "Python Learner", "Web Development Explorer", "Hackathon Participant"];
+  let roleIndex = 0;
+  let charIndex = roles[0].length;
+  let deleting = false;
+
+  const tick = () => {
+    const word = roles[roleIndex];
+    charIndex += deleting ? -1 : 1;
+    el.textContent = word.slice(0, charIndex);
+
+    let delay = deleting ? 45 : 85;
+    if (!deleting && charIndex === word.length) { deleting = true; delay = 2200; }
+    else if (deleting && charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; delay = 400; }
+    setTimeout(tick, delay);
+  };
+  setTimeout(() => { deleting = true; tick(); }, 4500);
+}
+
+// Photo tilts slightly toward the mouse
+function setupPhotoTilt() {
+  const wrap = document.querySelector(".hero__photo-wrap");
+  const photo = document.querySelector(".hero__photo");
+  if (!wrap || !photo || prefersReducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
+
+  wrap.addEventListener("mousemove", (e) => {
+    const rect = wrap.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    photo.style.setProperty("--ry", `${x * 10}deg`);
+    photo.style.setProperty("--rx", `${-y * 10}deg`);
+  });
+  wrap.addEventListener("mouseleave", () => {
+    photo.style.setProperty("--ry", "0deg");
+    photo.style.setProperty("--rx", "0deg");
+  });
+}
+
+// Top bar fills as the page is scrolled
+function setupScrollProgress() {
+  const bar = document.getElementById("scrollProgress");
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 }
 
 /* ---------- Start ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   applyConfig();
+  splitIntroName();
   setupNav();
   setupReveal();
+  setupTyping();
+  setupPhotoTilt();
+  setupScrollProgress();
   playIntro();
 });
