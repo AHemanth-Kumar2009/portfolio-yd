@@ -112,9 +112,16 @@
 
         <!-- Profile photo: set CONFIG.photo in js/script.js -->
         <div class="hero__photo-wrap">
+          <!-- Decorative rotating ring with two small orbiting dots -->
+          <div class="hero__orbit" aria-hidden="true">
+            <span class="hero__orbit-dot"></span>
+            <span class="hero__orbit-dot hero__orbit-dot--2"></span>
+          </div>
           <div class="hero__photo">
             <img id="profilePhoto" src="" alt="" hidden />
             <span class="hero__photo-fallback" id="photoFallback" data-initials>AH</span>
+            <!-- Light sweep that passes over the photo -->
+            <span class="hero__shine" aria-hidden="true"></span>
           </div>
           <div class="hero__chip hero__chip--top">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>

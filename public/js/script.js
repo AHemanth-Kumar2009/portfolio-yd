@@ -225,22 +225,78 @@ function setupTyping() {
   setTimeout(() => { deleting = true; tick(); }, 4500);
 }
 
-// Photo tilts slightly toward the mouse
+const canHover = () => window.matchMedia("(hover: hover)").matches;
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+// Photo motion: 3D tilt toward the mouse anywhere in the hero,
+// floating chips move at different depths, and a shine on hover
 function setupPhotoTilt() {
+  const hero = document.querySelector(".hero");
   const wrap = document.querySelector(".hero__photo-wrap");
   const photo = document.querySelector(".hero__photo");
-  if (!wrap || !photo || prefersReducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
+  if (!hero || !wrap || !photo || prefersReducedMotion() || !canHover()) return;
+  const chips = [...document.querySelectorAll(".hero__chip")];
 
-  wrap.addEventListener("mousemove", (e) => {
+  hero.addEventListener("mousemove", (e) => {
     const rect = wrap.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    photo.style.setProperty("--ry", `${x * 10}deg`);
-    photo.style.setProperty("--rx", `${-y * 10}deg`);
+    // -1 … 1 relative to the photo center (clamped so far-away mouse doesn't over-tilt)
+    const x = clamp((e.clientX - (rect.left + rect.width / 2)) / rect.width, -1, 1);
+    const y = clamp((e.clientY - (rect.top + rect.height / 2)) / rect.height, -1, 1);
+    photo.style.setProperty("--ry", `${x * 12}deg`);
+    photo.style.setProperty("--rx", `${-y * 12}deg`);
+    // Chips drift opposite to the mouse for a layered depth effect
+    chips.forEach((chip, i) => {
+      const depth = i === 0 ? 14 : -10;
+      chip.style.translate = `${x * depth}px ${y * depth}px`;
+    });
   });
-  wrap.addEventListener("mouseleave", () => {
+  hero.addEventListener("mouseleave", () => {
     photo.style.setProperty("--ry", "0deg");
     photo.style.setProperty("--rx", "0deg");
+    chips.forEach((chip) => (chip.style.translate = "0 0"));
+  });
+
+  wrap.addEventListener("mouseenter", () => wrap.classList.add("is-hovered"));
+  wrap.addEventListener("mouseleave", () => wrap.classList.remove("is-hovered"));
+}
+
+// Photo moves slightly slower than the page while scrolling (parallax)
+function setupPhotoParallax() {
+  const wrap = document.querySelector(".hero__photo-wrap");
+  if (!wrap || prefersReducedMotion()) return;
+  const update = () => {
+    const y = Math.min(window.scrollY, window.innerHeight);
+    wrap.style.translate = `0 ${y * 0.12}px`;
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+// Buttons are gently pulled toward the cursor
+function setupMagneticButtons() {
+  if (prefersReducedMotion() || !canHover()) return;
+  document.querySelectorAll(".hero__actions .btn, .contact .btn, .nav__cta").forEach((btn) => {
+    btn.classList.add("magnetic");
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.2;
+      const y = (e.clientY - r.top - r.height / 2) * 0.3;
+      btn.style.translate = `${x}px ${y}px`;
+    });
+    btn.addEventListener("mouseleave", () => (btn.style.translate = "0 0"));
+  });
+}
+
+// Soft spotlight follows the mouse inside skill and project cards
+function setupCardSpotlight() {
+  if (prefersReducedMotion() || !canHover()) return;
+  document.querySelectorAll(".skill-card, .project-card").forEach((card) => {
+    card.classList.add("spotlight");
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
   });
 }
 
@@ -265,6 +321,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setupReveal();
   setupTyping();
   setupPhotoTilt();
+  setupPhotoParallax();
+  setupMagneticButtons();
+  setupCardSpotlight();
   setupScrollProgress();
   playIntro();
 });

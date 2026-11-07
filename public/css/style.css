@@ -282,6 +282,62 @@ body.is-ready .hero__photo img {
 @keyframes imgReveal { to { clip-path: inset(0 0 0 0); } }
 @keyframes kenBurns { from { scale: 1; } to { scale: 1.07; } }
 
+/* Photo lifts slightly while the mouse is over it */
+.hero__photo-wrap.is-hovered .hero__photo { box-shadow: 0 24px 50px rgba(15, 23, 42, 0.18); }
+
+/* Smooth follow for scroll + mouse parallax (uses `translate` so it never fights other transforms) */
+.hero__photo-wrap { transition: translate 0.6s var(--ease); }
+.hero__chip { transition: translate 0.5s var(--ease); }
+
+/* Rotating dashed ring behind the photo */
+.hero__orbit {
+  position: absolute; inset: -9%; z-index: -2; border-radius: 50%;
+  border: 1.5px dashed rgba(37, 99, 235, 0.28); pointer-events: none;
+  opacity: 0;
+}
+body.is-ready .hero__orbit {
+  animation: orbitIn 1s var(--ease) 0.9s forwards, orbitSpin 40s linear 0.9s infinite;
+}
+.hero__orbit-dot {
+  position: absolute; top: -5px; left: calc(50% - 5px);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--primary); box-shadow: 0 0 0 4px var(--card);
+}
+.hero__orbit-dot--2 { top: auto; bottom: -4px; width: 8px; height: 8px; left: calc(50% - 4px); background: var(--dark); }
+@keyframes orbitIn { from { opacity: 0; scale: 0.85; } to { opacity: 1; scale: 1; } }
+@keyframes orbitSpin { to { rotate: 360deg; } }
+
+/* Light sweep across the photo: once after load, and again on hover */
+.hero__shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-130%);
+}
+body.is-ready .hero__shine { animation: shineSweep 1.3s var(--ease) 1.5s; }
+.hero__photo-wrap.is-hovered .hero__shine { animation: shineSweep 1.1s var(--ease); }
+@keyframes shineSweep { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+
+/* Buttons gently pulled toward the cursor */
+.btn.magnetic {
+  transition: transform 0.2s ease, translate 0.3s var(--ease), background 0.2s ease,
+    box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Soft blue spotlight that follows the mouse on cards */
+.skill-card.spotlight:hover,
+.project-card.spotlight:hover {
+  background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.07), transparent 45%);
+}
+
+/* Section titles get a short underline that draws in when revealed */
+.section__title { position: relative; }
+.section__title::after {
+  content: ""; display: block; width: 48px; height: 3px; margin-top: 0.75rem;
+  border-radius: 3px; background: var(--primary);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease) 0.3s;
+}
+.is-visible .section__title::after, .section__title.is-visible::after { transform: scaleX(1); }
+
 /* Typing role in the hero subtitle */
 .typed { color: var(--primary); }
 .caret {
