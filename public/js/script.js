@@ -10,11 +10,11 @@
           Leave it as "" to show your initials instead.
    ============================================================ */
 const CONFIG = {
-  name: "[YOUR NAME]",
-  photo: "",                 // e.g. "/images/profile.jpg"
-  github: "",                // e.g. "https://github.com/yourusername"
-  linkedin: "",              // e.g. "https://www.linkedin.com/in/yourname"
-  email: "",                 // e.g. "yourname@gmail.com"
+  name: "Althuri Hemanth Kumar",
+  photo: "/images/profile.png",
+  github: "https://github.com/AHemanth-Kumar2009",
+  linkedin: "https://www.linkedin.com/in/hemanth-kumar-72b899432",
+  email: "a.hemanth0105@gmail.com",
 };
 
 /* Placeholders used when a value above is left empty */
@@ -72,6 +72,16 @@ function applyConfig() {
     img.onload = () => { img.hidden = false; fallback.hidden = true; };
     img.onerror = () => { img.hidden = true; fallback.hidden = false; };
     img.src = CONFIG.photo;
+
+    // Same photo inside the opening animation ring
+    const introPhoto = document.getElementById("introPhoto");
+    if (introPhoto) {
+      introPhoto.onload = () => {
+        introPhoto.hidden = false;
+        document.querySelector(".intro__initials")?.setAttribute("hidden", "");
+      };
+      introPhoto.src = CONFIG.photo;
+    }
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -84,14 +94,23 @@ function applyConfig() {
 function playIntro() {
   const intro = document.getElementById("intro");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duration = reduceMotion ? 200 : 2100;
+  const duration = reduceMotion ? 200 : 2600;
+  let finished = false;
 
-  setTimeout(() => {
+  const finish = () => {
+    if (finished) return;
+    finished = true;
     intro.classList.add("is-done");
     document.body.classList.remove("is-loading");
     document.body.classList.add("is-ready");
     setTimeout(() => intro.remove(), 1000);
-  }, duration);
+  };
+
+  const timer = setTimeout(finish, duration);
+  document.getElementById("introSkip")?.addEventListener("click", () => {
+    clearTimeout(timer);
+    finish();
+  });
 }
 
 /* ============================================================
